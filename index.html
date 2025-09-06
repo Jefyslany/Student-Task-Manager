@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">S</div>
+      <h1>Student Task Manager</h1>
+      <p>Plan, track and finish tasks — with progress & motivation</p>
+    </header>
+
+    <main>
+      <!-- Create Task -->
+      <section class="create-task">
+        <h2>Create Task</h2>
+        <input type="text" id="taskTitle" placeholder="e.g. Maths assignment - Linear Algebra">
+        <textarea id="taskDesc" placeholder="Notes, link, steps..."></textarea>
+        <input type="date" id="taskDeadline">
+        <select id="taskStatus">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <button id="addTaskBtn">+ Add Task</button>
+
+        <div class="stats">
+          <div>Tasks <span id="taskCount">0</span></div>
+          <div>Completed <span id="completedCount">0</span></div>
+          <div>Progress <span id="progressPercent">0%</span></div>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill"></div>
+        </div>
+        <small>Advanced: Filtering & Reminders included. Tasks persist in your browser.</small>
+      </section>
+
+      <!-- Task List -->
+      <section class="task-list">
+        <div class="list-header">
+          <h2>Tasks</h2>
+          <div class="filters">
+            <select id="filterStatus">
+              <option value="All">All</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <select id="sortOrder">
+              <option value="Newest">Newest</option>
+              <option value="Oldest">Oldest</option>
+            </select>
+          </div>
+          <button id="clearAll">Clear All</button>
+        </div>
+        <ul id="taskList"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
